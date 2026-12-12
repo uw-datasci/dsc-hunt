@@ -8,17 +8,17 @@ This file is for **human developers** and for **Cursor** (Agent, Chat, and inlin
 
 ## Commands (run from repo root)
 
-| Goal | Command |
-|------|---------|
-| Dev (all apps) | `pnpm dev` |
-| Lint (Turborepo) | `pnpm lint` → `turbo lint` |
-| Typecheck | `pnpm typecheck` |
-| Format | `pnpm format` |
-| Build everything | `pnpm build` |
-| Web only | `pnpm exec turbo dev --filter=web` or `pnpm exec turbo build --filter=web...` |
-| API only | `pnpm exec turbo dev --filter=api` or `pnpm exec turbo build --filter=api...` |
-| API Docker image | `pnpm docker:api` |
-| API via Compose | `pnpm docker:api:up` |
+| Goal             | Command                                                                       |
+| ---------------- | ----------------------------------------------------------------------------- |
+| Dev (all apps)   | `pnpm dev`                                                                    |
+| Lint (Turborepo) | `pnpm lint` → `turbo lint`                                                    |
+| Typecheck        | `pnpm typecheck`                                                              |
+| Format           | `pnpm format`                                                                 |
+| Build everything | `pnpm build`                                                                  |
+| Web only         | `pnpm exec turbo dev --filter=web` or `pnpm exec turbo build --filter=web...` |
+| API only         | `pnpm exec turbo dev --filter=api` or `pnpm exec turbo build --filter=api...` |
+| API Docker image | `pnpm docker:api`                                                             |
+| API via Compose  | `pnpm docker:api:up`                                                          |
 
 Use **`pnpm exec turbo … --filter=<name>`** when you want faster feedback on one package. Package names match `apps/web` / `apps/api` `package.json` `name` fields (e.g. `web`, `api`).
 
@@ -28,14 +28,14 @@ Use **`pnpm exec turbo … --filter=<name>`** when you want faster feedback on o
 
 ## Repository map
 
-| Path | Role |
-|------|------|
-| `apps/web` | Next.js App Router |
-| `apps/api` | Fastify API (ESM), `src/server.ts`, autoloaded `src/routes/` |
-| `packages/ui` | shadcn/ui-style **atoms**, Tailwind v4, `globals.css`, `@dsc-hunt/ui/...` exports |
-| `packages/types` | Shared TS types for API/web contracts |
-| `packages/db` | DB client / migrations (extend as needed) |
-| `packages/eslint-config`, `packages/typescript-config` | Shared lint and TS configs |
+| Path                                                   | Role                                                                              |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `apps/web`                                             | Next.js App Router                                                                |
+| `apps/api`                                             | Fastify API (ESM), `src/server.ts`, autoloaded `src/routes/`                      |
+| `packages/ui`                                          | shadcn/ui-style **atoms**, Tailwind v4, `globals.css`, `@dsc-hunt/ui/...` exports |
+| `packages/types`                                       | Shared TS types for API/web contracts                                             |
+| `packages/db`                                          | DB client / migrations (extend as needed)                                         |
+| `packages/eslint-config`, `packages/typescript-config` | Shared lint and TS configs                                                        |
 
 Imports use **`@dsc-hunt/*`** (see each package’s `package.json` `exports`).
 
@@ -80,4 +80,4 @@ Cross-cutting: `src/plugins/` (order matters — see `plugins/index.ts`).
 
 ---
 
-*Update this file and `.cursor/rules/` when conventions or layout change.*
+_Update this file and `.cursor/rules/` when conventions or layout change._

@@ -1,4 +1,3 @@
 {
   "extends": "@dsc-hunt/typescript-config/base.json"
 }
-

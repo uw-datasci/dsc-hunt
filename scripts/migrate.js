@@ -76,16 +76,12 @@ if (command === "create" && !args.includes("--sql-file")) {
 }
 
 // Run db-migrate from packages/db so database.json and migrations resolve correctly
-const dbMigrate = spawn(
-  "pnpm",
-  ["exec", "db-migrate", ...dbMigrateArgs],
-  {
-    stdio: "inherit",
-    env: process.env,
-    shell: true,
-    cwd: dbPackageDir,
-  }
-);
+const dbMigrate = spawn("pnpm", ["exec", "db-migrate", ...dbMigrateArgs], {
+  stdio: "inherit",
+  env: process.env,
+  shell: true,
+  cwd: dbPackageDir,
+});
 
 dbMigrate.on("close", (code) => {
   if (code === 0) {

@@ -13,6 +13,20 @@ dev_team: event-tech
 agent:
   enabled: true
   max_files: 5
-  never_touch: [packages/db/src/migrations/**, packages/types/src/auth/**, apps/web/lib/auth/**, apps/web/lib/supabase/**, proxy.ts, docker/**, vercel.json, .github/**, package.json, pnpm-lock.yaml, pnpm-workspace.yaml, turbo.json]
+  never_touch:
+    [
+      packages/db/src/migrations/**,
+      packages/types/src/auth/**,
+      apps/web/lib/auth/**,
+      apps/web/lib/supabase/**,
+      proxy.ts,
+      docker/**,
+      vercel.json,
+      .github/**,
+      package.json,
+      pnpm-lock.yaml,
+      pnpm-workspace.yaml,
+      turbo.json,
+    ]
 project:
   number: 27

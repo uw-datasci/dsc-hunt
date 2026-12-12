@@ -89,9 +89,9 @@ export function CreateEventDialog({ triggerLabel = "New event" }: CreateEventDia
           <DialogHeader>
             <DialogTitle>New event</DialogTitle>
             <DialogDescription>
-              Sets up a fresh hunt. Players and admins will use this event once it
-              becomes the newest in the system. Configure riddles, teams, and the
-              starting location before you start.
+              Sets up a fresh hunt. Players and admins will use this event once it becomes the
+              newest in the system. Configure riddles, teams, and the starting location before
+              you start.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-2">

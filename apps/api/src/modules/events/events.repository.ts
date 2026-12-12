@@ -38,8 +38,7 @@ export class EventsRepository {
       const row = rows[0];
       return row ? EventsRepository.rowToEvent(row) : null;
     } catch (err: unknown) {
-      const code =
-        err && typeof err === "object" && "code" in err ? String(err.code) : "";
+      const code = err && typeof err === "object" && "code" in err ? String(err.code) : "";
       if (code === "23505") return null;
       throw err;
     }

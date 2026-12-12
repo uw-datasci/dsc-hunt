@@ -21,11 +21,11 @@ This repo uses **shadcn/ui** (Radix primitives + Tailwind, “radix-nova” styl
 
 We organize UI in three conceptual layers (aligned with atomic design, with **modules** as the middle tier):
 
-| Layer | Role | Typical location | Examples |
-|--------|------|------------------|----------|
-| **Atom** | Single-purpose, reusable primitives; no business meaning. | `packages/ui/src/components/*` | Button, Input, Badge, shadcn primitives added with the CLI |
-| **Module** | Small compositions of atoms (and other modules) for a recurring UI pattern; still reusable, still mostly presentational. | Prefer `apps/web/components/modules/*` (or feature-scoped `components/modules/<feature>/`) | Search field + icon; card header row; toolbar cluster |
-| **Organism** | Larger sections that combine modules and atoms; often maps to a screen region, layout slice, or feature block; may wire data and callbacks. | `apps/web/components/organisms/*` or colocated under `app/<route>/` when route-specific | Page hero, sidebar, data table section, marketing footer |
+| Layer        | Role                                                                                                                                        | Typical location                                                                           | Examples                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| **Atom**     | Single-purpose, reusable primitives; no business meaning.                                                                                   | `packages/ui/src/components/*`                                                             | Button, Input, Badge, shadcn primitives added with the CLI |
+| **Module**   | Small compositions of atoms (and other modules) for a recurring UI pattern; still reusable, still mostly presentational.                    | Prefer `apps/web/components/modules/*` (or feature-scoped `components/modules/<feature>/`) | Search field + icon; card header row; toolbar cluster      |
+| **Organism** | Larger sections that combine modules and atoms; often maps to a screen region, layout slice, or feature block; may wire data and callbacks. | `apps/web/components/organisms/*` or colocated under `app/<route>/` when route-specific    | Page hero, sidebar, data table section, marketing footer   |
 
 **Conventions**
 
@@ -37,14 +37,14 @@ We organize UI in three conceptual layers (aligned with atomic design, with **mo
 
 The API follows a **route → controller → service → repository** split per feature area under `src/modules/<name>/`.
 
-| Layer | Responsibility |
-|--------|----------------|
-| **Routes** (`src/routes/*.ts`) | Fastify plugins: URL paths, HTTP method, request/response **schema** hooks, and wiring **one controller method** per route. Instantiate repository → service → controller for the module (dependency injection by hand). |
-| **Controller** (`*.controller.ts`) | Translate HTTP (Fastify `request` / `reply`) to service calls; keep thin — no business rules or DB access. |
-| **Service** (`*.service.ts`) | Application use cases: orchestration, validation that belongs in the domain layer, calling one or more repositories. |
-| **Repository** (`*.repository.ts`) | Data access and external I/O (DB, HTTP clients, file system). Return typed records; isolate framework-specific details here. |
-| **Types** (`*.types.ts`) | Domain/API shapes for the module (e.g. records returned by the repository). |
-| **Schema** (`*.schema.ts`) | Fastify/OpenAPI JSON schemas for routes (tags, summaries, response shapes). Keeps contract documentation aligned with Swagger when enabled. |
+| Layer                              | Responsibility                                                                                                                                                                                                           |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Routes** (`src/routes/*.ts`)     | Fastify plugins: URL paths, HTTP method, request/response **schema** hooks, and wiring **one controller method** per route. Instantiate repository → service → controller for the module (dependency injection by hand). |
+| **Controller** (`*.controller.ts`) | Translate HTTP (Fastify `request` / `reply`) to service calls; keep thin — no business rules or DB access.                                                                                                               |
+| **Service** (`*.service.ts`)       | Application use cases: orchestration, validation that belongs in the domain layer, calling one or more repositories.                                                                                                     |
+| **Repository** (`*.repository.ts`) | Data access and external I/O (DB, HTTP clients, file system). Return typed records; isolate framework-specific details here.                                                                                             |
+| **Types** (`*.types.ts`)           | Domain/API shapes for the module (e.g. records returned by the repository).                                                                                                                                              |
+| **Schema** (`*.schema.ts`)         | Fastify/OpenAPI JSON schemas for routes (tags, summaries, response shapes). Keeps contract documentation aligned with Swagger when enabled.                                                                              |
 
 **Cross-cutting**
 
@@ -60,4 +60,4 @@ When adding a new feature, add a folder under `src/modules/<feature>/` with the 
 
 ---
 
-*Keep this file accurate when structure or conventions change.*
+_Keep this file accurate when structure or conventions change._
