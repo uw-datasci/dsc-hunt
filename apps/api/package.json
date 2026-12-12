@@ -7,7 +7,7 @@
     "dist"
   ],
   "scripts": {
-    "dev": "tsx watch --clear-screen=false src/server.ts",
+    "dev": "node ../../scripts/with-secrets.mjs api -- tsx watch --clear-screen=false src/server.ts",
     "build": "tsup",
     "start": "node dist/server.js",
     "lint": "eslint",
