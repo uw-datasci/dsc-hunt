@@ -11,3 +11,5 @@ pnpm-workspace.yaml
 .claude/
 next-env.d.ts
 packages/db/src/migrations/
+# Root AGENTS.md has a block that turbo rewrites itself when an AI agent runs it.
+/AGENTS.md
